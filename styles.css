@@ -772,8 +772,8 @@ h1, h2, h3, h4, .brand-name, .price-amount, .calc-stat strong {
 }
 .paywall-banner p { font-size: 13px; color: #cbd5e1; }
 
-/* Pricing (2 Balanced Plans) */
-.pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 840px; margin: 0 auto; align-items: stretch; }
+/* Pricing (Single Centered ₹49 Plan) */
+.pricing-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 440px; margin: 0 auto; align-items: stretch; }
 .price-card {
   background: #ffffff;
   border: 1px solid var(--border);
@@ -1128,12 +1128,29 @@ h1, h2, h3, h4, .brand-name, .price-amount, .calc-stat strong {
 .ai-agent-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
   color: #93c5fd;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
+.btn-ai-refresh {
+  background: #ffffff;
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease;
+}
+.btn-ai-refresh:hover { transform: translateY(-1px); background: #f1f5f9; }
 .ai-dot {
   width: 8px;
   height: 8px;
@@ -1296,6 +1313,18 @@ h1, h2, h3, h4, .brand-name, .price-amount, .calc-stat strong {
   .hero { padding: 40px 0; }
   .section { padding: 44px 0; }
   .hero-grid, .pricing-grid, .desk-grid, .form-row, .calc-body, .q-grid, .editorial-banner, .editorial-banner.reverse, .calc-sug-grid { grid-template-columns: 1fr; gap: 18px; }
+  .track-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 64%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .track-card { scroll-snap-align: start; }
   .blog-grid {
     display: grid;
     grid-template-columns: none;

@@ -18,26 +18,14 @@ export const SUBSCRIPTION_PLANS = [
     id: "starter",
     name: "Starter Advisor",
     price: 49,
-    tagline: "Mutual Funds, FDs & Core Debt",
-    popular: false,
-    features: [
-      "Top Large, Mid & Small Cap MF picks",
-      "Bank & NBFC FD Rate Tracker (up to 8.6%)",
-      "G-Secs & Core Bonds Shortlist",
-      "Personalized Risk Profile Report"
-    ]
-  },
-  {
-    id: "pro",
-    name: "Wealth Creation",
-    price: 99,
-    tagline: "Complete Stocks, IPO, NCD, Offshore & Pre-IPO",
+    tagline: "All Stocks, MFs, IPO Reports, Bonds, FDs & Pre-IPO",
     popular: true,
     features: [
-      "Everything in ₹49 Starter Advisor",
       "Direct Stocks & 25%+ Short-Term Calls",
+      "Top Large, Mid & Small Cap Mutual Funds",
       "IPO Research Reports (Apply / Avoid)",
-      "8%+ AAA NCDs, Offshore & Pre-IPO Desk"
+      "Bank FDs, Bonds, 8%+ NCDs, Offshore & Pre-IPO",
+      "Live AI Advisor + Personalized Risk Report"
     ]
   }
 ];
@@ -47,7 +35,7 @@ export const ADVISORY_CATEGORIES = {
     label: "Stocks",
     title: "Direct Stock Picks",
     subtitle: "High-conviction equity ideas with clear Buy & Hold calls.",
-    minPlan: "pro",
+    minPlan: "starter",
     rows: [
       { name: "HDFC Bank", ticker: "HDFCBANK · Large Cap", domain: "hdfcbank.com", logo: "HB", color: "#004C8F", price: "₹1,742", call: "BUY", sub: "3–5 Years" },
       { name: "Infosys Ltd", ticker: "INFY · IT Large Cap", domain: "infosys.com", logo: "IN", color: "#007CC3", price: "₹1,895", call: "ACCUMULATE", sub: "3+ Years" },
@@ -95,7 +83,7 @@ export const ADVISORY_CATEGORIES = {
     label: "NCDs",
     title: "Corporate NCDs (Non-Convertible Debentures)",
     subtitle: "Listed 2–5 year corporate NCDs with 8%–12% yields. Check credit rating before buying.",
-    minPlan: "pro",
+    minPlan: "starter",
     rows: [
       { name: "2–5 Yr AAA Corporate NCDs", ticker: "Listed NCD · AAA", domain: "gripinvest.in", logo: "AA", color: "#3263B0", price: "8.0% – 8.5%", call: "CORE ACCRUAL", sub: "2–5 Years" },
       { name: "NBFC & SFB Listed NCDs", ticker: "AA / A+ Rated · High Yield", domain: "goldenpi.com", logo: "NB", color: "#D97706", price: "10.4% – 13%", call: "SMALL SLICE", sub: "Aggressive" },
@@ -107,7 +95,7 @@ export const ADVISORY_CATEGORIES = {
     label: "Offshore",
     title: "Offshore & GIFT City Investments",
     subtitle: "US/Global equity & dollar exposure via Indian International MFs or LRS ($250k/yr).",
-    minPlan: "pro",
+    minPlan: "starter",
     rows: [
       { name: "ICICI Pru NASDAQ 100 Index", ticker: "Indian MF · International", domain: "icicipruamc.com", logo: "NQ", color: "#001E5A", price: "Top 5 5Y CAGR", call: "GLOBAL TECH", sub: "Check Inflows" },
       { name: "GIFT City (IFSC) Funds", ticker: "USD Denominated · IFSCA", domain: "giftgujarat.in", logo: "GC", color: "#3263B0", price: "USD Returns", call: "LRS ROUTE", sub: "Check TCS" },
@@ -119,7 +107,7 @@ export const ADVISORY_CATEGORIES = {
     label: "Pre-IPO",
     title: "Pre-IPO & Unlisted Shares",
     subtitle: "Buy & sell unlisted shares with direct NSDL/CDSL demat delivery.",
-    minPlan: "pro",
+    minPlan: "starter",
     rows: [
       { name: "Haldiram Snacks", ticker: "FMCG · Unlisted", domain: "haldiram.com", logo: "HS", color: "#DC2626", price: "Quote Live", call: "BUY / SELL", sub: "6M post-IPO" },
       { name: "NSE India", ticker: "Exchange · Unlisted", domain: "nseindia.com", logo: "NS", color: "#001E5A", price: "Quote Live", call: "BUY / SELL", sub: "6M post-IPO" },

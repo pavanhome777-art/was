@@ -1,10 +1,10 @@
 import { SHORT_TERM_TRACK_RECORD, SUBSCRIPTION_PLANS, ADVISORY_CATEGORIES, MARKET_ARTICLES } from "./data.js";
 
-const PLAN_RANK = { free: 0, starter: 1, pro: 2 };
+const PLAN_RANK = { free: 0, starter: 1 };
 let currentPlan = localStorage.getItem("niveshpulse_plan") || "free";
-if (!PLAN_RANK[currentPlan] && currentPlan !== "free") currentPlan = "pro";
-let activeCategory = "stocks";
-let pendingCheckoutPlan = "pro";
+if (currentPlan !== "free" && currentPlan !== "starter") currentPlan = "starter";
+let activeCategory = "mutualfunds";
+let pendingCheckoutPlan = "starter";
 let pendingProfileData = null;
 let activeCalc = "sip";
 
@@ -115,9 +115,9 @@ function renderCalcSuggestions(amount, rate, years) {
       <div class="ai-locked-box">
         <div>
           <h4>🔒 AI Fund &amp; Asset Suggestions Locked</h4>
-          <p>Buy the <strong>₹49 Starter</strong> or <strong>₹99 Wealth Creation</strong> plan to unlock personalized AI fund picks for your ${formatINR(amount)} (${years}Y @ ${rate}%) goal.</p>
+          <p>Buy the <strong>₹49 Starter Advisor</strong> plan to unlock personalized AI picks for your ${formatINR(amount)} (${years}Y @ ${rate}%) goal.</p>
         </div>
-        <button id="unlockCalcAiBtn" class="btn btn-primary btn-sm">Buy Plan to Unlock AI →</button>
+        <button id="unlockCalcAiBtn" class="btn btn-primary btn-sm">Buy ₹49 Plan to Unlock AI →</button>
       </div>
     `;
     document.getElementById("unlockCalcAiBtn").addEventListener("click", () => startPlanFlow("starter"));
@@ -168,10 +168,13 @@ function renderCalcSuggestions(amount, rate, years) {
 
   box.innerHTML = `
     <div class="ai-agent-bar">
-      <div class="ai-agent-head"><span class="ai-dot"></span> MAKECAPITAL AI ADVISOR · LIVE ANALYSIS</div>
-      <div class="ai-agent-msg">${aiAnalysis}</div>
+      <div class="ai-agent-head">
+        <span style="display:flex;align-items:center;gap:7px;"><span class="ai-dot"></span> MAKECAPITAL AI ADVISOR</span>
+        <button id="fetchGeminiBtn" class="btn-ai-refresh">✨ Refresh AI</button>
+      </div>
+      <div id="aiAnalysisMsg" class="ai-agent-msg">${aiAnalysis}</div>
     </div>
-    <div class="calc-sug-grid">
+    <div id="aiFundsGrid" class="calc-sug-grid">
       ${items.map((it) => `
         <div class="calc-sug-card">
           <strong>${it.name}</strong>
@@ -181,28 +184,88 @@ function renderCalcSuggestions(amount, rate, years) {
       `).join("")}
     </div>
     <form id="aiAskForm" class="ai-ask-row">
-      <input type="text" id="aiAskInput" class="input" placeholder="Ask AI Advisor (e.g., tax, risk, or how to split ₹${Math.round(amount).toLocaleString("en-IN")})..." required />
-      <button type="submit" class="btn btn-primary btn-sm">Ask AI</button>
+      <input type="text" id="aiAskInput" class="input" placeholder="Ask AI Advisor (e.g., stocks, MF, bonds, tax, or split ₹${Math.round(amount).toLocaleString("en-IN")})..." required />
+      <button type="submit" id="aiAskBtn" class="btn btn-primary btn-sm">Ask AI</button>
     </form>
     <div id="aiReplyBox" class="ai-reply-box hidden"></div>
   `;
 
-  document.getElementById("aiAskForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = document.getElementById("aiAskInput").value.trim().toLowerCase();
-    const replyEl = document.getElementById("aiReplyBox");
-    let ans = `Based on your ${activeCalc.toUpperCase()} (${formatINR(amount)}, ${years}Y @ ${rate}%), stick to 3–4 core funds above and review semi-annually.`;
-    if (q.includes("tax")) {
-      ans = `Equity MFs (>1Y) qualify for 12.5% LTCG (₹1.25L/yr exempt). Bank FD & Bond interest is taxed at your income slab.`;
-    } else if (q.includes("risk") || q.includes("safe")) {
-      ans = `To reduce risk for ${years}Y, keep at least 30–40% in DICGC-insured SFB FDs (≤₹5L/bank) or AAA PSU Bonds, and stagger equity entries over 3–6 months.`;
-    } else if (q.includes("split") || q.includes("allocat")) {
-      ans = `Suggested split for ${formatINR(amount)}: 50% in ${items[0].name}, 30% in ${items[1].name}, and 20% in ${items[2].name}.`;
-    } else if (q.includes("ipo") || q.includes("pre")) {
-      ans = `Keep Pre-IPO / unlisted shares to max 5–10% of your overall portfolio, and always verify direct NSDL/CDSL demat delivery.`;
+  async function runLiveAiFetch(silent = false) {
+    const btn = document.getElementById("fetchGeminiBtn");
+    const msgEl = document.getElementById("aiAnalysisMsg");
+    const gridEl = document.getElementById("aiFundsGrid");
+    if (!btn || !msgEl || !gridEl) return;
+    btn.textContent = "Analyzing...";
+    btn.disabled = true;
+    try {
+      const res = await fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ calcType: activeCalc, amount, rate, years, riskProfile: riskLabel })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.analysis) throw new Error(data.error || "API unavailable");
+      msgEl.innerHTML = data.analysis;
+      if (Array.isArray(data.funds)) {
+        gridEl.innerHTML = data.funds.map((it) => `
+          <div class="calc-sug-card">
+            <strong>${it.name}</strong>
+            <span>${it.type}</span>
+            <em>${it.ret}</em>
+          </div>
+        `).join("");
+      }
+      if (!silent) showToast("AI recommendations updated!");
+    } catch (err) {
+      if (!silent) showToast("Showing curated AI picks.");
+    } finally {
+      if (btn) {
+        btn.textContent = "✨ Refresh AI";
+        btn.disabled = false;
+      }
     }
-    replyEl.textContent = "AI Advisor: " + ans;
+  }
+
+  document.getElementById("fetchGeminiBtn").addEventListener("click", () => runLiveAiFetch(false));
+
+  // Auto-fetch live AI suggestions whenever calculator values settle
+  clearTimeout(window._aiCalcTimer);
+  window._aiCalcTimer = setTimeout(() => runLiveAiFetch(true), 650);
+
+  document.getElementById("aiAskForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("aiAskInput").value.trim();
+    const replyEl = document.getElementById("aiReplyBox");
+    const askBtn = document.getElementById("aiAskBtn");
+    askBtn.textContent = "...";
+    askBtn.disabled = true;
+    replyEl.textContent = "Analyzing...";
     replyEl.classList.remove("hidden");
+
+    try {
+      const res = await fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ calcType: activeCalc, amount, rate, years, riskProfile: riskLabel, question: q })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.reply) throw new Error(data.error || "API unavailable");
+      replyEl.textContent = "AI Advisor: " + data.reply;
+    } catch (err) {
+      const ql = q.toLowerCase();
+      let ans = `Based on your ${activeCalc.toUpperCase()} (${formatINR(amount)}, ${years}Y @ ${rate}%), stick to 3–4 core funds above and review semi-annually.`;
+      if (ql.includes("tax")) {
+        ans = `Equity MFs (>1Y) qualify for 12.5% LTCG (₹1.25L/yr exempt). Bank FD & Bond interest is taxed at your income slab.`;
+      } else if (ql.includes("risk") || ql.includes("safe")) {
+        ans = `To reduce risk for ${years}Y, keep at least 30–40% in DICGC-insured SFB FDs (≤₹5L/bank) or AAA PSU Bonds, and stagger equity entries over 3–6 months.`;
+      } else if (ql.includes("split") || ql.includes("allocat")) {
+        ans = `Suggested split for ${formatINR(amount)}: 50% in ${items[0].name}, 30% in ${items[1].name}, and 20% in ${items[2].name}.`;
+      }
+      replyEl.textContent = "AI Advisor: " + ans;
+    } finally {
+      askBtn.textContent = "Ask AI";
+      askBtn.disabled = false;
+    }
   });
 }
 
@@ -221,8 +284,7 @@ function updatePlanBadge() {
   const badge = document.getElementById("planStatusBadge");
   const labels = {
     free: "Free",
-    starter: "₹49 ✓",
-    pro: "₹99 ✓"
+    starter: "₹49 ✓"
   };
   badge.textContent = labels[currentPlan] || "Free";
 }
@@ -280,7 +342,7 @@ function renderAdvisoryTable() {
 
   const unlocked = hasAccess(cat.minPlan);
   const accessBadge = document.getElementById("panelAccessBadge");
-  const planPrices = { starter: "₹49", pro: "₹99" };
+  const planPrices = { starter: "₹49" };
 
   if (unlocked) {
     accessBadge.textContent = "Unlocked ✓";
@@ -293,6 +355,54 @@ function renderAdvisoryTable() {
   const grid = document.getElementById("picksGrid");
   if (!grid) return;
 
+  const box = document.getElementById("picksAiBox");
+  if (box) {
+    if (unlocked) {
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="ai-agent-bar" style="margin-bottom:14px;">
+          <div class="ai-agent-head">
+            <span style="display:flex;align-items:center;gap:7px;"><span class="ai-dot"></span> AI TOP PICK · ${cat.label.toUpperCase()}</span>
+            <button id="picksAiBtn" class="btn-ai-refresh">✨ Get AI Pick</button>
+          </div>
+          <div id="picksAiMsg" class="ai-agent-msg">AI-selected top pick in ${cat.label} based on your active ₹49 plan &amp; risk profile.</div>
+        </div>
+      `;
+      document.getElementById("picksAiBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("picksAiBtn");
+        const msg = document.getElementById("picksAiMsg");
+        btn.textContent = "Analyzing...";
+        btn.disabled = true;
+        try {
+          const savedAdvice = localStorage.getItem("niveshpulse_advice");
+          const risk = savedAdvice ? JSON.parse(savedAdvice).data.risk : "Moderate";
+          const res = await fetch("/api/gemini", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              calcType: cat.label,
+              amount: 25000,
+              rate: 14,
+              years: 5,
+              riskProfile: risk,
+              question: `Suggest the #1 best ${cat.label} option in India right now for a ${risk} investor and why in 2 short sentences.`
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.reply) throw new Error("API unavailable");
+          msg.textContent = data.reply;
+        } catch (err) {
+          msg.textContent = `Top AI Pick in ${cat.label}: ${cat.rows[0].name} (${cat.rows[0].price} · ${cat.rows[0].call}).`;
+        } finally {
+          btn.textContent = "✨ Get AI Pick";
+          btn.disabled = false;
+        }
+      });
+    } else {
+      box.classList.add("hidden");
+    }
+  }
+
   grid.innerHTML = `
     <div class="picks-header-row">
       <span>Instrument</span>
@@ -300,7 +410,7 @@ function renderAdvisoryTable() {
     </div>
     ${cat.rows
       .map((item, idx) => {
-        const isLocked = !unlocked && idx >= 2;
+        const isLocked = !unlocked && (activeCategory === "mutualfunds" ? idx >= 2 : true);
         return `
           <div class="pick-row ${isLocked ? "locked-card" : ""}">
             <div class="pick-left">
@@ -327,7 +437,10 @@ function renderAdvisoryTable() {
   if (!unlocked) {
     paywall.classList.remove("hidden");
     const planObj = SUBSCRIPTION_PLANS.find((p) => p.id === cat.minPlan);
-    document.getElementById("paywallTitle").textContent = `Unlock all ${cat.label} picks`;
+    document.getElementById("paywallTitle").textContent =
+      activeCategory === "mutualfunds"
+        ? "2 Free Mutual Funds Unlocked — Unlock All Picks"
+        : `Unlock all ${cat.label} picks`;
     document.getElementById("paywallDesc").textContent = `Included in ${planObj.name} (₹${planObj.price}/month).`;
     const btn = document.getElementById("paywallBtn");
     btn.textContent = `Unlock @ ₹${planObj.price}/mo`;
@@ -541,7 +654,9 @@ function init() {
     document.getElementById("myAdviceBtn").classList.remove("hidden");
   }
 
-  document.getElementById("myAdviceBtn").addEventListener("click", () => openAdvisorModal(true));
+  document.getElementById("myAdviceBtn").addEventListener("click", () => {
+    window.location.href = "report.html";
+  });
   document.getElementById("closeModal").addEventListener("click", closeCheckout);
   document.querySelector("#checkoutModal .modal-backdrop").addEventListener("click", closeCheckout);
 
@@ -553,12 +668,11 @@ function init() {
     renderAdvisoryTable();
     computeCalc(); // Unlock AI Fund Suggestions in Calculator immediately!
     closeCheckout();
-    showToast("Payment successful! Your advisory report is ready.");
+    showToast("Payment successful! Opening your advisory report...");
     if (pendingProfileData) {
       generateRecommendation(pendingProfileData);
-    } else {
-      openAdvisorModal(true);
     }
+    window.location.href = "report.html";
   });
 
   document.getElementById("closeAdvisorModal").addEventListener("click", () => {

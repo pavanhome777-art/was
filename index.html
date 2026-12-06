@@ -38,6 +38,12 @@
       <div class="pre-bar"><span></span></div>
     </div>
   </div>
+  <script>
+    setTimeout(function () {
+      var p = document.getElementById("preloader");
+      if (p) p.classList.add("hide");
+    }, 850);
+  </script>
 
   <!-- Top White Marquee Ticker (Equentis Style) -->
   <div class="marquee-bar" id="marqueeBar" aria-label="Highlights">
@@ -50,7 +56,7 @@
         <span><strong>AAA BONDS</strong> <em class="up">8.2% YTM ↗</em></span>
         <span><strong>SURYODAY FD</strong> <em class="up">8.60% ↗</em></span>
         <span><strong>PRE-IPO DESK</strong> <em class="gold">Haldiram · NSE · Tata Cap</em></span>
-        <span><strong>PLANS</strong> <em class="up">₹49 &amp; ₹99/mo</em></span>
+        <span><strong>PLAN</strong> <em class="up">All-in-One ₹49/mo</em></span>
       </div>
       <div class="marquee-items" aria-hidden="true">
         <span><strong>GOKALDAS</strong> ₹1,054 <em class="up">+28.5% ↗</em></span>
@@ -60,7 +66,7 @@
         <span><strong>AAA BONDS</strong> <em class="up">8.2% YTM ↗</em></span>
         <span><strong>SURYODAY FD</strong> <em class="up">8.60% ↗</em></span>
         <span><strong>PRE-IPO DESK</strong> <em class="gold">Haldiram · NSE · Tata Cap</em></span>
-        <span><strong>PLANS</strong> <em class="up">₹49 &amp; ₹99/mo</em></span>
+        <span><strong>PLAN</strong> <em class="up">All-in-One ₹49/mo</em></span>
       </div>
     </div>
   </div>
@@ -156,7 +162,7 @@
                 <span>Direct long-term equity picks</span>
               </div>
             </div>
-            <span class="tag-pill">₹99 Plan</span>
+            <span class="tag-pill">₹49 Plan</span>
           </div>
           <div class="offering-item">
             <div class="offering-left">
@@ -186,7 +192,7 @@
                 <span>Buy &amp; Sell with demat delivery</span>
               </div>
             </div>
-            <span class="tag-pill gold">₹99 Plan</span>
+            <span class="tag-pill gold">₹49 Plan</span>
           </div>
           <div class="offering-item">
             <div class="offering-left">
@@ -196,7 +202,7 @@
                 <span>Upcoming IPOs, GMP &amp; Apply/Avoid</span>
               </div>
             </div>
-            <span class="tag-pill">₹99 Plan</span>
+            <span class="tag-pill">₹49 Plan</span>
           </div>
         </div>
       </div>
@@ -228,7 +234,7 @@
         <div>
           <span class="eyebrow">RESEARCH-BACKED PICKS</span>
           <h2>Curated Investment Shortlists</h2>
-          <p>Free users see top 2 picks per category. Subscribe at ₹49/mo to unlock full vetted tables &amp; buy/sell calls.</p>
+          <p>Free users get 2 Mutual Funds free. Buy the ₹49 Starter Advisor plan to unlock all Stocks, FDs, Bonds, NCDs, Offshore, Pre-IPO &amp; AI Picks.</p>
         </div>
         <img src="assets/research-team.jpg" alt="MakeCapital Institutional Research Terminal" class="banner-img" />
       </div>
@@ -244,6 +250,7 @@
           <span id="panelAccessBadge" class="access-pill"></span>
         </div>
 
+        <div id="picksAiBox" class="hidden"></div>
         <div id="picksGrid" class="picks-list"></div>
 
         <div id="paywallBanner" class="paywall-banner hidden">
@@ -421,8 +428,8 @@
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>How do the ₹49 &amp; ₹99 plans work?</summary>
-          <p>Select your plan, complete your quick Risk Profile, and pay via UPI/Card to unlock your personalized advisory report + full vetted shortlists.</p>
+          <summary>How does the ₹49 Starter Advisor plan work?</summary>
+          <p>Select your Risk Profile, pay ₹49/month via UPI/Card, and immediately unlock your personalized advisory report, AI Advisor, and all investment shortlists.</p>
         </details>
         <details class="faq-item">
           <summary>How are Pre-IPO / Unlisted shares delivered?</summary>
@@ -430,7 +437,7 @@
         </details>
         <details class="faq-item">
           <summary>Can I upgrade or cancel my subscription anytime?</summary>
-          <p>Yes, there is zero lock-in. You can switch between ₹49 Starter Advisor and ₹99 Wealth Creation or cancel anytime.</p>
+          <p>Yes, there is zero lock-in. You can cancel your ₹49/month subscription anytime.</p>
         </details>
       </div>
     </div>
