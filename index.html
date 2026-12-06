@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakeCapital — Stocks, Mutual Funds, Bonds &amp; Pre-IPO Advisory</title>
+  <meta name="description" content="MakeCapital is an Indian wealth advisory platform for Stocks, Mutual Funds, 8%+ AAA Corporate Bonds, Bank FDs, and Pre-IPO Unlisted Shares starting at ₹49/month." />
+  <meta name="keywords" content="Indian stock advisor, best mutual funds India, AAA corporate bonds, Pre-IPO unlisted shares, SIP calculator, MakeCapital, short term stock picks" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="MakeCapital — Wealth & Pre-IPO Advisory" />
+  <meta property="og:description" content="Research-backed buy/sell guidance for Stocks, Mutual Funds, Bonds & Pre-IPO starting at ₹49/mo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-wealth.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "MakeCapital",
+    "description": "Indian financial advisory for Stocks, Mutual Funds, Corporate Bonds, Bank FDs, and Pre-IPO Unlisted Shares.",
+    "priceRange": "₹49 - ₹499",
+    "areaServed": "IN"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fast Institutional Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="pre-logo-ring">
+        <img src="assets/makecapital-logo.svg" alt="MakeCapital" class="pre-logo" />
+      </div>
+      <div class="pre-brand">Make<span>Capital</span></div>
+      <div class="pre-slogan">Smart Advice. Real Wealth.</div>
+      <div class="pre-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Top White Marquee Ticker (Equentis Style) -->
+  <div class="marquee-bar" id="marqueeBar" aria-label="Highlights">
+    <div class="marquee-track">
+      <div class="marquee-items">
+        <span><strong>GOKALDAS</strong> ₹1,054 <em class="up">+28.5% ↗</em></span>
+        <span><strong>DMART</strong> ₹4,594 <em class="up">+26.2% ↗</em></span>
+        <span><strong>CROMPTON</strong> ₹395 <em class="up">+27.4% ↗</em></span>
+        <span><strong>TRENT</strong> ₹5,397 <em class="up">+31.0% ↗</em></span>
+        <span><strong>AAA BONDS</strong> <em class="up">8.2% YTM ↗</em></span>
+        <span><strong>SURYODAY FD</strong> <em class="up">8.60% ↗</em></span>
+        <span><strong>PRE-IPO DESK</strong> <em class="gold">Haldiram · NSE · Tata Cap</em></span>
+        <span><strong>PLANS</strong> <em class="up">₹49 &amp; ₹99/mo</em></span>
+      </div>
+      <div class="marquee-items" aria-hidden="true">
+        <span><strong>GOKALDAS</strong> ₹1,054 <em class="up">+28.5% ↗</em></span>
+        <span><strong>DMART</strong> ₹4,594 <em class="up">+26.2% ↗</em></span>
+        <span><strong>CROMPTON</strong> ₹395 <em class="up">+27.4% ↗</em></span>
+        <span><strong>TRENT</strong> ₹5,397 <em class="up">+31.0% ↗</em></span>
+        <span><strong>AAA BONDS</strong> <em class="up">8.2% YTM ↗</em></span>
+        <span><strong>SURYODAY FD</strong> <em class="up">8.60% ↗</em></span>
+        <span><strong>PRE-IPO DESK</strong> <em class="gold">Haldiram · NSE · Tata Cap</em></span>
+        <span><strong>PLANS</strong> <em class="up">₹49 &amp; ₹99/mo</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Pill Navbar with MakeCapital Logo -->
+  <header class="navbar-wrap">
+    <div class="container">
+      <div class="navbar-pill">
+        <a href="#" class="brand">
+          <img src="assets/makecapital-logo.svg" alt="MakeCapital MC Logo" class="brand-logo" />
+          <div class="brand-text">
+            <div class="brand-name">Make<span>Capital</span></div>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#track-record">Track Record</a>
+          <a href="#picks">Picks</a>
+          <a href="#calculators">Calculators</a>
+          <a href="#blog">Blog</a>
+          <a href="#pricing">Plans</a>
+          <a href="#preipo-desk">Pre-IPO</a>
+        </nav>
+
+        <div class="nav-actions">
+          <span id="planStatusBadge" class="plan-badge hide-sm">Free</span>
+          <button id="myAdviceBtn" class="btn btn-outline btn-sm hide-sm hidden">My Plan</button>
+          <a href="#pricing" class="btn-pill-cta hide-xs">Start @ ₹49</a>
+          <button id="menuToggle" class="menu-toggle" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="15" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileNav" class="mobile-nav hidden">
+        <a href="#track-record">Track Record</a>
+        <a href="#picks">Advisory Picks</a>
+        <a href="#calculators">Calculators</a>
+        <a href="#blog">Market Blog</a>
+        <a href="#pricing">Plans (₹49+)</a>
+        <a href="#preipo-desk">Pre-IPO Desk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Minimal Equentis-Style Hero -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 500" preserveAspectRatio="none" class="hero-bg-svg">
+        <defs>
+          <pattern id="gridPattern" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(0, 30, 90, 0.045)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="500" fill="url(#gridPattern)"/>
+        <path d="M0,430 C240,390 420,410 640,300 C850,195 1020,160 1200,70 L1200,500 L0,500 Z" fill="rgba(50, 99, 176, 0.055)"/>
+        <path d="M0,430 C240,390 420,410 640,300 C850,195 1020,160 1200,70" fill="none" stroke="rgba(50, 99, 176, 0.16)" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">INDIA WEALTH ADVISORY</span>
+        <h1>Simple, Clear Advice on Where to Invest.</h1>
+        <p class="hero-desc">
+          Clear Buy &amp; Sell calls for <strong>Stocks</strong>, <strong>MFs</strong>, <strong>Bonds</strong> &amp; <strong>Pre-IPO</strong> — from ₹49/mo.
+        </p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary btn-lg">Start at ₹49 / month</a>
+          <a href="#picks" class="btn btn-outline btn-lg">See Sample Picks</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>4</strong><span>Core Asset Pillars</span></div>
+          <div><strong>8.6%</strong><span>Top FD / Bond Yield</span></div>
+          <div><strong>₹49</strong><span>Starting Plan</span></div>
+          <div><strong>100%</strong><span>Unbiased Research</span></div>
+        </div>
+      </div>
+
+      <!-- Clean 4-Card Summary + Hero Visual -->
+      <div class="hero-card">
+        <img src="assets/hero-wealth.jpg" alt="MakeCapital Wealth Growth Illustration" class="hero-img" />
+        <div class="hero-card-title">What We Advise On</div>
+        <div class="offering-list">
+          <div class="offering-item">
+            <div class="offering-left">
+              <span class="ico-box blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+              <div>
+                <strong>Stocks</strong>
+                <span>Direct long-term equity picks</span>
+              </div>
+            </div>
+            <span class="tag-pill">₹99 Plan</span>
+          </div>
+          <div class="offering-item">
+            <div class="offering-left">
+              <span class="ico-box green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+              <div>
+                <strong>Mutual Funds</strong>
+                <span>Large, Mid &amp; Small Cap SIPs</span>
+              </div>
+            </div>
+            <span class="tag-pill green">₹49 Plan</span>
+          </div>
+          <div class="offering-item">
+            <div class="offering-left">
+              <span class="ico-box green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <div>
+                <strong>Bonds &amp; Bank FDs</strong>
+                <span>7.5% – 8.6% fixed income</span>
+              </div>
+            </div>
+            <span class="tag-pill green">₹49 Plan</span>
+          </div>
+          <div class="offering-item">
+            <div class="offering-left">
+              <span class="ico-box gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <div>
+                <strong>Pre-IPO / Unlisted</strong>
+                <span>Buy &amp; Sell with demat delivery</span>
+              </div>
+            </div>
+            <span class="tag-pill gold">₹99 Plan</span>
+          </div>
+          <div class="offering-item">
+            <div class="offering-left">
+              <span class="ico-box blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+              <div>
+                <strong>IPO Research Reports</strong>
+                <span>Upcoming IPOs, GMP &amp; Apply/Avoid</span>
+              </div>
+            </div>
+            <span class="tag-pill">₹99 Plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Client Track Record (10 Short-Term Stocks 25%+ Growth) -->
+  <section id="track-record" class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">CLIENT TRACK RECORD</span>
+        <h2>Last 10 Short-Term Calls: 25%+ Growth Each</h2>
+        <p>Short-term equity picks shared with our subscribed clients across 3–6 month horizons.</p>
+        <div class="track-kpis">
+          <div class="kpi-pill"><strong>10 / 10</strong><span>Hit 25%+ Target</span></div>
+          <div class="kpi-pill green"><strong>+27.8%</strong><span>Avg. Return</span></div>
+          <div class="kpi-pill"><strong>3–6 Mo</strong><span>Avg. Holding</span></div>
+        </div>
+      </div>
+      <div id="trackGrid" class="track-grid"></div>
+      <p class="track-note">*Past short-term call performance is for illustrative/educational reference and does not guarantee future returns.</p>
+    </div>
+  </section>
+
+  <!-- Sample Advisory Picks (4 Clean Tabs) -->
+  <section id="picks" class="section">
+    <div class="container">
+      <div class="editorial-banner">
+        <div>
+          <span class="eyebrow">RESEARCH-BACKED PICKS</span>
+          <h2>Curated Investment Shortlists</h2>
+          <p>Free users see top 2 picks per category. Subscribe at ₹49/mo to unlock full vetted tables &amp; buy/sell calls.</p>
+        </div>
+        <img src="assets/research-team.jpg" alt="MakeCapital Institutional Research Terminal" class="banner-img" />
+      </div>
+
+      <div id="categoryTabs" class="category-tabs"></div>
+
+      <div class="advisory-panel">
+        <div class="panel-header">
+          <div>
+            <h3 id="panelTitle">Loading...</h3>
+            <p id="panelSubtitle"></p>
+          </div>
+          <span id="panelAccessBadge" class="access-pill"></span>
+        </div>
+
+        <div id="picksGrid" class="picks-list"></div>
+
+        <div id="paywallBanner" class="paywall-banner hidden">
+          <div>
+            <h4 id="paywallTitle">Unlock Full List</h4>
+            <p id="paywallDesc">Instant UPI activation.</p>
+          </div>
+          <button id="paywallBtn" class="btn btn-gold">Unlock Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Financial Calculators (5-in-1 Clean Tabbed Card) -->
+  <section id="calculators" class="section section-alt">
+    <div class="container">
+      <div class="editorial-banner reverse">
+        <div class="banner-svg-card" aria-label="Goal Planning Chart">
+          <svg viewBox="0 0 360 150" style="width:100%;height:auto;display:block;">
+            <rect width="360" height="150" rx="12" fill="#001E5A"/>
+            <path d="M24,118 L92,98 L160,104 L232,62 L332,26" fill="none" stroke="#3263B0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24,118 L92,98 L160,104 L232,62 L332,26" fill="none" stroke="#0E8A5D" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="92" cy="98" r="5" fill="#fff"/>
+            <circle cx="232" cy="62" r="5" fill="#fff"/>
+            <circle cx="332" cy="26" r="6" fill="#C99738"/>
+            <rect x="24" y="22" width="110" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
+            <rect x="24" y="40" width="70" height="8" rx="4" fill="rgba(255,255,255,0.12)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="eyebrow">PLANNING TOOLS</span>
+          <h2>Financial Calculators</h2>
+          <p>Model your SIP, Lumpsum, FD/Bond maturity, Monthly Income (SWP), or Target Corpus in seconds.</p>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-tabs" id="calcTabs">
+          <button class="calc-tab active" data-calc="sip">SIP</button>
+          <button class="calc-tab" data-calc="lumpsum">Lumpsum</button>
+          <button class="calc-tab" data-calc="fd">FD / Bond</button>
+          <button class="calc-tab" data-calc="swp">SWP (Income)</button>
+          <button class="calc-tab" data-calc="goal">Goal Planner</button>
+        </div>
+
+        <div class="calc-body">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label><span id="cLabel1">Monthly SIP</span> <strong id="cVal1">₹10,000</strong></label>
+              <input type="range" id="cRange1" min="1000" max="200000" step="1000" value="10000" />
+            </div>
+            <div class="calc-field" id="cFieldExtra">
+              <label><span id="cLabelExtra">Monthly Withdrawal</span> <strong id="cValExtra">₹25,000</strong></label>
+              <input type="range" id="cRangeExtra" min="5000" max="200000" step="2500" value="25000" />
+            </div>
+            <div class="calc-field">
+              <label><span id="cLabel2">Expected Return (p.a.)</span> <strong id="cVal2">14%</strong></label>
+              <input type="range" id="cRange2" min="5" max="25" step="0.5" value="14" />
+            </div>
+            <div class="calc-field">
+              <label><span id="cLabel3">Time Period</span> <strong id="cVal3">10 Years</strong></label>
+              <input type="range" id="cRange3" min="1" max="30" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" class="donut-svg">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e6ef" stroke-width="14" />
+                <circle id="donutArc" cx="60" cy="60" r="46" fill="none" stroke="#0e8a5d" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="140" stroke-linecap="round" transform="rotate(-90 60 60)" />
+              </svg>
+              <div class="donut-center">
+                <span>Returns</span>
+                <strong id="donutPct">54%</strong>
+              </div>
+            </div>
+            <div class="calc-stat">
+              <span id="rLabel1">Invested Amount</span>
+              <strong id="rVal1">₹12,00,000</strong>
+            </div>
+            <div class="calc-stat">
+              <span id="rLabel2">Est. Returns</span>
+              <strong id="rVal2" class="text-green">₹14,20,914</strong>
+            </div>
+            <div class="calc-stat highlight">
+              <span id="rLabel3">Total Value</span>
+              <strong id="rVal3">₹26,20,914</strong>
+            </div>
+            <div class="calc-bar">
+              <div id="cBar1" class="bar-navy" style="width: 46%"></div>
+              <div id="cBar2" class="bar-green" style="width: 54%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="calcSuggestions" class="calc-suggestions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Pricing -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">PLANS</span>
+        <h2>Simple Monthly Subscriptions</h2>
+        <p>No hidden commissions. Upgrade or cancel anytime.</p>
+      </div>
+      <div id="pricingGrid" class="pricing-grid"></div>
+    </div>
+  </section>
+
+  <!-- Pre-IPO & Bond Buy/Sell Desk -->
+  <section id="preipo-desk" class="section">
+    <div class="container desk-grid">
+      <div class="desk-info">
+        <img src="assets/advisor-desk.jpg" alt="Pre-IPO and Corporate Bond Advisory Desk" class="desk-img" />
+        <span class="eyebrow">BUY &amp; SELL DESK</span>
+        <h2>Pre-IPO Shares &amp; Bonds Desk</h2>
+        <p>Want to buy or sell unlisted Pre-IPO shares or corporate bonds? Send a quick request and our desk will share live quotes.</p>
+      </div>
+
+      <form id="deskForm" class="desk-form">
+        <div class="form-row">
+          <div>
+            <label>Buy or Sell</label>
+            <select id="deskAction" class="select" required>
+              <option value="Buy">Buy</option>
+              <option value="Sell">Sell</option>
+            </select>
+          </div>
+          <div>
+            <label>Asset</label>
+            <select id="deskAsset" class="select" required>
+              <option value="Pre-IPO Share">Pre-IPO Share</option>
+              <option value="Corporate Bond">Corporate Bond</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Company / Bond Name</label>
+            <input type="text" class="input" placeholder="e.g., Haldiram, NSE, PFC Bond" required />
+          </div>
+          <div>
+            <label>Phone / WhatsApp</label>
+            <input type="tel" class="input" placeholder="+91 98XXXXXXXX" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Request Live Quote</button>
+        <div id="deskSuccess" class="form-success hidden">
+          Request received! Our team will contact you shortly.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Market Blog & Articles (SEO-Friendly, Clean 3-Card Grid) -->
+  <section id="blog" class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">MARKET INSIGHTS &amp; BLOG</span>
+        <h2>Latest Market Articles &amp; Guides</h2>
+        <p>Simple, actionable guides on Indian Stocks, Mutual Funds, Bonds &amp; Pre-IPO investing.</p>
+      </div>
+      <div id="blogGrid" class="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Quick FAQ Accordion -->
+  <section class="section section-alt">
+    <div class="container faq-wrap">
+      <div class="section-head center">
+        <span class="eyebrow">CLARITY FIRST</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do the ₹49 &amp; ₹99 plans work?</summary>
+          <p>Select your plan, complete your quick Risk Profile, and pay via UPI/Card to unlock your personalized advisory report + full vetted shortlists.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are Pre-IPO / Unlisted shares delivered?</summary>
+          <p>All Pre-IPO transactions are settled directly into your NSDL/CDSL demat account via SEBI-registered intermediaries.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I upgrade or cancel my subscription anytime?</summary>
+          <p>Yes, there is zero lock-in. You can switch between ₹49 Starter Advisor and ₹99 Wealth Creation or cancel anytime.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/makecapital-logo.svg" alt="MakeCapital Logo" style="width:34px;height:34px;" />
+        <div>
+          <div class="brand-name" style="color:#fff;">Make<span style="color:#c99738;">Capital</span></div>
+          <p class="footer-note">SEBI RIA Reg. No: <em>[Your Reg. No.]</em> · Never transfer funds to personal accounts.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Investments in securities market are subject to market risks. Read all related documents carefully before investing.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal (Step 2: Payment after Risk Profile) -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <div class="modal-head">
+        <span class="eyebrow">STEP 2 OF 2 · UNLOCK REPORT</span>
+        <h3 id="modalPlanName">Wealth Creation</h3>
+        <p id="modalPlanPrice">₹99 / month</p>
+      </div>
+      <div class="pay-summary" id="payRiskSummary">Risk Profile: Moderate</div>
+      <div class="pay-box">
+        <label>UPI ID (GPay, PhonePe, Paytm)</label>
+        <input type="text" class="input" value="investor@upi" />
+      </div>
+      <button id="confirmPayBtn" class="btn btn-primary btn-full btn-lg">Pay ₹99 to View Advisory Reports →</button>
+    </div>
+  </div>
+
+  <!-- Step 1 (Pre-Payment Risk Profile) & Step 3 (Advisory Report) Modal -->
+  <div id="advisorModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-wide">
+      <button id="closeAdvisorModal" class="modal-close">&times;</button>
+
+      <!-- Step 1: Risk Profile & Financial Questions BEFORE Payment -->
+      <form id="advisorForm">
+        <div class="modal-head">
+          <span class="eyebrow">STEP 1 OF 2 · RISK PROFILE</span>
+          <h3>Select Your Risk Profile &amp; Goals</h3>
+          <p class="modal-sub">Fill this quick profile before payment so we can prepare your personalized advisory report.</p>
+        </div>
+
+        <div class="q-risk-row">
+          <label>1. Select Your Risk Profile</label>
+          <select id="qRisk" class="select" required>
+            <option value="Moderate">Moderate (Balanced Growth + Safety)</option>
+            <option value="Aggressive">Aggressive (High Growth, Short-Term + Equity)</option>
+            <option value="Conservative">Conservative (Capital Safety First · FDs/Bonds)</option>
+          </select>
+        </div>
+
+        <div class="q-grid">
+          <div>
+            <label>2. What do you do?</label>
+            <select id="qProfession" class="select" required>
+              <option value="Salaried">Salaried Employee</option>
+              <option value="Business">Business / Self-Employed</option>
+              <option value="Freelancer">Professional / Freelancer</option>
+              <option value="Retired">Retired</option>
+            </select>
+          </div>
+          <div>
+            <label>3. Monthly Income (₹)</label>
+            <input type="number" id="qIncome" class="input" placeholder="e.g., 100000" min="5000" value="100000" required />
+          </div>
+          <div>
+            <label>4. Monthly Expenses (₹)</label>
+            <input type="number" id="qExpenses" class="input" placeholder="e.g., 55000" min="0" value="55000" required />
+          </div>
+          <div>
+            <label>5. 6-Month Emergency Fund?</label>
+            <select id="qEmergency" class="select" required>
+              <option value="yes">Yes, I have emergency savings</option>
+              <option value="no">No, not yet</option>
+            </select>
+          </div>
+          <div>
+            <label>6. Monthly SIP Amount (₹)</label>
+            <input type="number" id="qSip" class="input" placeholder="e.g., 25000" min="0" value="25000" required />
+          </div>
+          <div>
+            <label>7. One-Time Lumpsum (₹)</label>
+            <input type="number" id="qLumpsum" class="input" placeholder="e.g., 300000" min="0" value="300000" required />
+          </div>
+          <div>
+            <label>8. Primary Financial Goal</label>
+            <select id="qGoal" class="select" required>
+              <option value="Wealth Creation">Long-Term Wealth Creation</option>
+              <option value="Retirement">Retirement Corpus</option>
+              <option value="House / Car">Buying House / Car</option>
+              <option value="Child Education">Child Education / Marriage</option>
+              <option value="Monthly Income">Regular Monthly Income</option>
+            </select>
+          </div>
+          <div>
+            <label>9. Time Horizon</label>
+            <select id="qHorizon" class="select" required>
+              <option value="5+">5+ Years (Long Term)</option>
+              <option value="3-5">3 – 5 Years (Medium Term)</option>
+              <option value="1-3">1 – 3 Years (Short Term)</option>
+              <option value="<1">Under 1 Year</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="proceedToPayBtn" class="btn btn-primary btn-full btn-lg">Continue to Payment →</button>
+      </form>
+
+      <!-- Step 2: Personalized Recommendation Output -->
+      <div id="advisorReport" class="hidden">
+        <div class="modal-head">
+          <span class="eyebrow">YOUR PERSONALIZED PLAN</span>
+          <h3 id="repTitle">Recommended Portfolio Strategy</h3>
+        </div>
+        <div id="repBody" class="rep-body"></div>
+        <div class="rep-actions">
+          <button id="editProfileBtn" class="btn btn-outline">Edit Answers</button>
+          <button id="doneReportBtn" class="btn btn-primary">Explore Full Picks →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-wide">
+      <button id="closeArticleModal" class="modal-close">&times;</button>
+      <img id="artImg" src="" alt="" class="art-modal-img" />
+      <span id="artTag" class="eyebrow">ARTICLE</span>
+      <h3 id="artTitle" style="font-size:22px;color:var(--navy);margin-bottom:6px;"></h3>
+      <div id="artMeta" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div>
+      <div id="artBody" class="art-body"></div>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+        <a href="#pricing" id="artCta" class="btn btn-primary">Get Advisory @ ₹49/mo →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Action Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="#calculators" class="btn btn-outline btn-sm">Calculators</a>
+    <a href="#pricing" class="btn btn-primary btn-sm">Get Advice @ ₹49</a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

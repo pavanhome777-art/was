@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="ipoBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#001E5A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#ipoBg)"/>
+  <!-- Corporate Pillars / Exchange Graphic -->
+  <g fill="rgba(255,255,255,0.07)" stroke="rgba(201,151,56,0.35)" stroke-width="1.5">
+    <rect x="64" y="88" width="150" height="184" rx="14"/>
+    <rect x="245" y="64" width="150" height="208" rx="14"/>
+    <rect x="426" y="88" width="150" height="184" rx="14"/>
+  </g>
+  <text x="92" y="138" fill="#C99738" font-family="sans-serif" font-size="13" font-weight="800">STEP 01</text>
+  <text x="92" y="166" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">Pre-IPO</text>
+  <text x="92" y="188" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">Quote Desk</text>
+  <text x="92" y="220" fill="#94A3B8" font-family="sans-serif" font-size="12">Multi-broker</text>
+  <text x="92" y="236" fill="#94A3B8" font-family="sans-serif" font-size="12">price check</text>
+
+  <text x="272" y="118" fill="#10B981" font-family="sans-serif" font-size="13" font-weight="800">STEP 02</text>
+  <text x="272" y="148" fill="#FFFFFF" font-family="sans-serif" font-size="17" font-weight="700">Direct Demat</text>
+  <text x="272" y="172" fill="#FFFFFF" font-family="sans-serif" font-size="17" font-weight="700">NSDL / CDSL</text>
+  <text x="272" y="206" fill="#A7F3D0" font-family="sans-serif" font-size="12">Verified transfer</text>
+  <text x="272" y="222" fill="#A7F3D0" font-family="sans-serif" font-size="12">before listing</text>
+
+  <text x="454" y="138" fill="#60A5FA" font-family="sans-serif" font-size="13" font-weight="800">STEP 03</text>
+  <text x="454" y="166" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">IPO Listing</text>
+  <text x="454" y="188" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">&amp; 6M Lock-In</text>
+  <text x="454" y="220" fill="#94A3B8" font-family="sans-serif" font-size="12">Long-term</text>
+  <text x="454" y="236" fill="#94A3B8" font-family="sans-serif" font-size="12">exit plan</text>
+</svg>
