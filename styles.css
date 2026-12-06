@@ -1105,6 +1105,58 @@ h1, h2, h3, h4, .brand-name, .price-amount, .calc-stat strong {
 .calc-sug-card strong { font-size: 13.5px; color: var(--navy); }
 .calc-sug-card span { font-size: 12px; color: var(--muted); }
 .calc-sug-card em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--emerald); margin-top: 2px; }
+.ai-locked-box {
+  background: linear-gradient(135deg, #f8fafd 0%, #eef3fb 100%);
+  border: 1px dashed var(--royal);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ai-locked-box h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 4px; }
+.ai-locked-box p { font-size: 13px; color: var(--muted); }
+.ai-agent-bar {
+  background: linear-gradient(135deg, var(--navy) 0%, #102a63 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.ai-agent-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+.ai-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+.ai-agent-msg { font-size: 13.5px; color: #f1f5f9; line-height: 1.5; }
+.ai-ask-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ai-ask-row .input { flex: 1; background: #fff; }
+.ai-reply-box {
+  margin-top: 10px;
+  background: #fff;
+  border-left: 3px solid var(--royal);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--navy);
+}
 .pay-summary {
   background: var(--royal-soft);
   color: var(--navy);

@@ -102,42 +102,63 @@ function computeCalc() {
   document.getElementById("donutArc").style.strokeDashoffset = circumference - (circumference * gainPct) / 100;
   document.getElementById("donutPct").textContent = `${gainPct}%`;
 
-  renderCalcSuggestions(v2);
+  renderCalcSuggestions(v1, v2, v3);
 }
 
-function renderCalcSuggestions(rate) {
+function renderCalcSuggestions(amount, rate, years) {
   const box = document.getElementById("calcSuggestions");
   if (!box) return;
+
+  // Gate AI Fund Suggestions behind paid plan (₹49 Starter or ₹99 Wealth Creation)
+  if (currentPlan === "free") {
+    box.innerHTML = `
+      <div class="ai-locked-box">
+        <div>
+          <h4>🔒 AI Fund &amp; Asset Suggestions Locked</h4>
+          <p>Buy the <strong>₹49 Starter</strong> or <strong>₹99 Wealth Creation</strong> plan to unlock personalized AI fund picks for your ${formatINR(amount)} (${years}Y @ ${rate}%) goal.</p>
+        </div>
+        <button id="unlockCalcAiBtn" class="btn btn-primary btn-sm">Buy Plan to Unlock AI →</button>
+      </div>
+    `;
+    document.getElementById("unlockCalcAiBtn").addEventListener("click", () => startPlanFlow("starter"));
+    return;
+  }
+
   let items = [];
-  let heading = `Suggested Funds for ~${rate}% Return`;
+  let aiAnalysis = "";
+  const savedAdvice = localStorage.getItem("niveshpulse_advice");
+  const riskLabel = savedAdvice ? JSON.parse(savedAdvice).data.risk : "Moderate";
 
   if (activeCalc === "fd") {
-    heading = "Suggested FDs & AAA Bonds for Fixed Returns";
+    aiAnalysis = `For <strong>${formatINR(amount)}</strong> over <strong>${years} years</strong> at <strong>${rate}%</strong> (${riskLabel} profile), split deposits across DICGC-insured SFB FDs (≤₹5L per bank) and AAA PSU Bonds to maximize safety and yield.`;
     items = [
       { name: "Suryoday Small Finance Bank FD", type: "Bank FD (DICGC ₹5L)", ret: "Up to 8.60% p.a." },
       { name: "PFC / REC AAA PSU Bonds", type: "Core Debt · 3–5Y", ret: "7.5% – 8.5% YTM" },
       { name: "2–5 Yr AAA Corporate NCDs", type: "Listed NCD", ret: "8.0% – 8.5% YTM" }
     ];
   } else if (activeCalc === "swp") {
-    heading = "Suggested Funds for Monthly SWP Income";
+    aiAnalysis = `To sustain monthly SWP from a <strong>${formatINR(amount)}</strong> corpus for <strong>${years} years</strong> at ~<strong>${rate}%</strong>, pair a Balanced Advantage Fund with a low-volatility Corporate Bond bucket.`;
     items = [
       { name: "HDFC Balanced Advantage Fund", type: "Dynamic Hybrid", ret: "22.4% 5Y CAGR" },
       { name: "ICICI Pru Equity & Debt Fund", type: "Aggressive Hybrid", ret: "Steady Monthly SWP" },
       { name: "Kotak Corporate Bond Fund", type: "Low-Volatility Debt", ret: "7.5%–8.2% Stability" }
     ];
   } else if (rate >= 16) {
+    aiAnalysis = `Targeting <strong>${rate}%</strong> over <strong>${years} years</strong> with <strong>${formatINR(amount)}</strong> requires high-growth equity. Since mid/small caps are volatile, stay invested for 5+ years and stagger lump sums.`;
     items = [
       { name: "Motilal Oswal Midcap Fund", type: "Mid Cap · 5+ Yrs", ret: "19.5% 5Y CAGR" },
       { name: "Invesco India Smallcap Fund", type: "Small Cap · 7+ Yrs", ret: "19.4% 5Y CAGR" },
       { name: "Nippon India Multi Cap", type: "Multi Cap · 5+ Yrs", ret: "25.9% 5Y CAGR" }
     ];
   } else if (rate >= 11) {
+    aiAnalysis = `For a balanced <strong>${rate}%</strong> target over <strong>${years} years</strong> (${riskLabel} profile), a Core Large-Cap + Hybrid allocation keeps drawdowns lower while compounding steadily.`;
     items = [
       { name: "Nippon India Large Cap Fund", type: "Large Cap · 5+ Yrs", ret: "16%–25% 5Y CAGR" },
       { name: "HDFC Balanced Advantage Fund", type: "Hybrid · 3–5 Yrs", ret: "22.4% 5Y CAGR" },
       { name: "ICICI Pru NASDAQ 100 Index", type: "Offshore Tech", ret: "Global Growth" }
     ];
   } else {
+    aiAnalysis = `For a conservative <strong>${rate}%</strong> target over <strong>${years} years</strong>, prioritize capital protection via AAA Corporate Bonds and DICGC-insured FDs.`;
     items = [
       { name: "HDFC Corporate Bond Fund", type: "AAA Debt · 3+ Yrs", ret: "7.5% – 8.2% YTM" },
       { name: "Suryoday Small Finance Bank FD", type: "DICGC Insured", ret: "Up to 8.60% p.a." },
@@ -146,9 +167,9 @@ function renderCalcSuggestions(rate) {
   }
 
   box.innerHTML = `
-    <div class="calc-sug-head">
-      <strong>${heading}</strong>
-      <span>Invest here to target these returns</span>
+    <div class="ai-agent-bar">
+      <div class="ai-agent-head"><span class="ai-dot"></span> MAKECAPITAL AI ADVISOR · LIVE ANALYSIS</div>
+      <div class="ai-agent-msg">${aiAnalysis}</div>
     </div>
     <div class="calc-sug-grid">
       ${items.map((it) => `
@@ -159,7 +180,30 @@ function renderCalcSuggestions(rate) {
         </div>
       `).join("")}
     </div>
+    <form id="aiAskForm" class="ai-ask-row">
+      <input type="text" id="aiAskInput" class="input" placeholder="Ask AI Advisor (e.g., tax, risk, or how to split ₹${Math.round(amount).toLocaleString("en-IN")})..." required />
+      <button type="submit" class="btn btn-primary btn-sm">Ask AI</button>
+    </form>
+    <div id="aiReplyBox" class="ai-reply-box hidden"></div>
   `;
+
+  document.getElementById("aiAskForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = document.getElementById("aiAskInput").value.trim().toLowerCase();
+    const replyEl = document.getElementById("aiReplyBox");
+    let ans = `Based on your ${activeCalc.toUpperCase()} (${formatINR(amount)}, ${years}Y @ ${rate}%), stick to 3–4 core funds above and review semi-annually.`;
+    if (q.includes("tax")) {
+      ans = `Equity MFs (>1Y) qualify for 12.5% LTCG (₹1.25L/yr exempt). Bank FD & Bond interest is taxed at your income slab.`;
+    } else if (q.includes("risk") || q.includes("safe")) {
+      ans = `To reduce risk for ${years}Y, keep at least 30–40% in DICGC-insured SFB FDs (≤₹5L/bank) or AAA PSU Bonds, and stagger equity entries over 3–6 months.`;
+    } else if (q.includes("split") || q.includes("allocat")) {
+      ans = `Suggested split for ${formatINR(amount)}: 50% in ${items[0].name}, 30% in ${items[1].name}, and 20% in ${items[2].name}.`;
+    } else if (q.includes("ipo") || q.includes("pre")) {
+      ans = `Keep Pre-IPO / unlisted shares to max 5–10% of your overall portfolio, and always verify direct NSDL/CDSL demat delivery.`;
+    }
+    replyEl.textContent = "AI Advisor: " + ans;
+    replyEl.classList.remove("hidden");
+  });
 }
 
 function showToast(msg) {
@@ -507,6 +551,7 @@ function init() {
     updatePlanBadge();
     renderPricing();
     renderAdvisoryTable();
+    computeCalc(); // Unlock AI Fund Suggestions in Calculator immediately!
     closeCheckout();
     showToast("Payment successful! Your advisory report is ready.");
     if (pendingProfileData) {
